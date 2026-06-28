@@ -1,0 +1,22 @@
+name = "tailscale"
+maintainer = "fullyAchromatic"
+
+[build]
+path = "compile_tailscale"
+version = "v1.100.0"
+source = "tailscale"
+
+[pack.binaries]
+path = "/usr/local/bin"
+content = [ "tailscale/tailscale",
+            "tailscale/tailscaled" ]
+
+[pack.daemon]
+path = "/usr/local/etc/init.d"
+content = [ "scripts/init.d/tailscale" ]
+
+[pack.config]
+path = "/usr/local/etc/tailscale"
+content = [ "scripts/config.json.example" ]
+
+[publish]

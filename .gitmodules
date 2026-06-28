@@ -1,0 +1,6 @@
+[submodule "tailscale"]
+	path = tailscale
+	url = https://github.com/tailscale/tailscale.git
+[submodule "tce-pytools"]
+	path = tce-pytools
+	url = git@github.com:brnrdlang/tce-pytools.git

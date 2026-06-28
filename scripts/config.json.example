@@ -1,0 +1,6 @@
+{
+  "version": "alpha0",
+  "authKey": "ts-auth-example-XXXX",
+  "hostname": "my-server",
+  "acceptRoutes": true
+}

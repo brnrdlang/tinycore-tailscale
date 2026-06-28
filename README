@@ -1,0 +1,11 @@
+# Tailscale Extension for Tiny Core Linux (Pure 64)
+
+This repo is for creating a Tiny Core extension from the tailscale soucre code. It compiles the required version of tailscale and packages the binaries together with a init script.
+
+To start the daemon use
+
+```sudo /usr/local/etc/init.d/tailscale start```
+
+It will start tailscaled as well as invoke tailscale up. (Maybe this should be left up to the user? TODO)
+
+Work in progress.

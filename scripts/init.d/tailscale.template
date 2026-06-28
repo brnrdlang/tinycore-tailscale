@@ -1,0 +1,39 @@
+#!/bin/sh
+# Starts and stops the tailscale daemon. 
+# Run `tailscale up` to connect to the network.
+
+if [ -n "$2" ] ; then
+  if [ -d "$2" ] ; then
+    STATEARGS="--state-dir=$2"
+  else
+    STATEARGS="--state=$2"
+  fi
+else
+  STATEARGS="--state-dir=:pack.config.path:"
+fi
+
+case "$1" in
+start)
+
+        start-stop-daemon --start --background --exec :pack.binaries.path:/tailscaled -- "$STATEARGS"
+;;
+
+stop)
+	
+	start-stop-daemon --stop --exec :pack.binaries.path:/tailscaled
+;;
+
+restart)
+  	$0 stop
+  	$0 start
+;;
+
+status)
+
+	:pack.binaries.path:/tailscale status
+;;
+
+*)
+        echo "Usage: $0 {start|stop|restart|status}"
+        exit 1
+esac

@@ -1,0 +1,14 @@
+#!/bin/sh
+
+cd tailscale
+
+# if asked, check out a specific version of tailscale
+if [ -n "$1" ]
+then
+  git checkout $1
+fi
+
+./build_dist.sh --extra-small --strip tailscale.com/cmd/tailscale || exit 1
+./build_dist.sh --extra-small --strip tailscale.com/cmd/tailscale || exit 1
+
+cd ..
